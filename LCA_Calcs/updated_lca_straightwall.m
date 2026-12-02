@@ -263,9 +263,9 @@ hold on; grid on;
 
 plot(x, T_flame, 'Color', '#FFA500')
 
-title('Inner Wall Temperature')
-xlabel('Chamber Depth [m]')
-ylabel('Gas Temperature [K]')
+title('Inner Wall Temperature') 
+xlabel('Chamber Depth [m]') 
+ylabel('Gas Temperature [K]') 
 
 subplot(2, 2, 4)
 hold on; grid on;
