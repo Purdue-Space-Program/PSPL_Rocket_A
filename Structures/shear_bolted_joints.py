@@ -52,6 +52,8 @@ def Calculate_Shear_Bolted_Joint(bolt_thread_size,
                                  ):
     
     print(f"--Inputs--")
+    print(f"\tLoad: {shear_limit_load * c.N2LBF:.2f} LBF")
+
     print(f"\tBolt:")
     print(f"\t\tName: {bolt_thread_size} UNF")
     print(f"\t\tMaterial: {bolt_material}")
@@ -86,9 +88,9 @@ def Calculate_Shear_Bolted_Joint(bolt_thread_size,
     F_bry_Aluminum_7055_T74511_E_d_two =            114_000 * c.PSI2PA # [psi]
 
 
-    # F_bru_Aluminum_6063_T5_E_d_one_point_five = ???_000 * c.PSI2PA # [psi]
+    F_bru_Aluminum_6063_T5_E_d_one_point_five = 23_000 * c.PSI2PA # [psi] guess
     F_bru_Aluminum_6063_T5_E_d_two = 46_000 * c.PSI2PA # [psi]
-    # F_bry_Aluminum_6063_T5_E_d_one_point_five = ???_000 * c.PSI2PA # [psi]
+    F_bry_Aluminum_6063_T5_E_d_one_point_five = 12_800 * c.PSI2PA # [psi] guess
     F_bry_Aluminum_6063_T5_E_d_two = 25_600 * c.PSI2PA # [psi]
 
     F_bru_304_Stainless_Steel_E_d_two = 262_000 * c.PSI2PA
@@ -121,9 +123,9 @@ def Calculate_Shear_Bolted_Joint(bolt_thread_size,
                 case "Aluminum 6061-T6":
                     joint_member_F_bry = F_bry_Aluminum_6061_T6_E_d_one_point_five
                     joint_member_F_bru = F_bru_Aluminum_6061_T6_E_d_one_point_five
-                # case "Aluminum 6063-T52":
-                    # joint_member_F_bry = F_bry_Aluminum_6063_T5_E_d_one_point_five
-                    # joint_member_F_bru = F_bru_Aluminum_6063_T5_E_d_one_point_five
+                case "Aluminum 6063-T52":
+                    joint_member_F_bry = F_bry_Aluminum_6063_T5_E_d_one_point_five
+                    joint_member_F_bru = F_bru_Aluminum_6063_T5_E_d_one_point_five
                 case "Aluminum 7055-T74511":
                     joint_member_F_bry = F_bry_Aluminum_7055_T74511_E_d_one_point_five
                     joint_member_F_bru = F_bru_Aluminum_7055_T74511_E_d_one_point_five
@@ -144,9 +146,9 @@ def Calculate_Shear_Bolted_Joint(bolt_thread_size,
                     joint_member_F_bry = F_bry_Aluminum_7055_T74511_E_d_two
                     joint_member_F_bru = F_bru_Aluminum_7055_T74511_E_d_two
                 case _:
-                    raise ValueError("cock and ball torque")
+                    raise ValueError("sallamalekum")
         case _:
-            raise ValueError("cock and ball torque")
+            raise ValueError("say wallahi")
 
     match bolt_material:
         case "316 Stainless Steel":
@@ -255,9 +257,13 @@ def Calculate_Shear_Bolted_Joints(parameters):
                             shear_joint_type = "Single"
                            )
 
-    recovery_bay = copy.deepcopy(tank_wall)
+    copv_tube_upper = JointMember(material = "Aluminum 6061-T6",
+                            thickness = 0.125 * c.IN2M,
+                            E_d_ratio = 2.0,
+                            shear_joint_type = "Double"
+    )
     
-    copv_tube = copy.deepcopy(tank_wall)
+    copv_tube_lower = copy.deepcopy(tank_wall)
 
 
     print("-------------Tank Wall to Bulkhead Bolted Joint-------------", i_am_a_title=True)
@@ -311,6 +317,16 @@ def Calculate_Shear_Bolted_Joints(parameters):
     tank_bulkhead_to_lower_strut_joint.joint_member_1 = lower_strut
     tank_bulkhead_to_lower_strut_joint.Calculate_Shear_Bolted_Joint()
 
+    print("------------- Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
+    recovery_bulkhead_joint = ShearBoltedJoint(bolt_material = "316 Stainless Steel",
+                                                              bolt_thread_size = "1/4",
+                                                              number_of_bolts = 12,
+                                                              shear_limit_load = parameters.copv_tube_max_load,
+                                                              joint_member_1 = copv_tube_upper,
+                                                              yield_FoS = parameters.yield_FoS,
+                                                              ultimate_FoS = parameters.ultimate_FoS,
+                                                             )
+    recovery_bulkhead_joint.Calculate_Shear_Bolted_Joint()
 
     # all these values are wrong it has injector joint member, recovery bulkhead name, and copv tube loads
     # print("this is wrong ------------- Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
