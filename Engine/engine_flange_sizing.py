@@ -57,8 +57,8 @@ if __name__ == "__main__":
     #Pathfinder
     bolt_major_diameter_main = 0.19
     bolt_minor_diameter_main = 0.1528
-    bolt_major_diameter_pintle = 0.125
-    bolt_minor_diameter_pintle = 0.0979
+    bolt_major_diameter_pintle = 0.1640
+    bolt_minor_diameter_pintle = 0.1279
     chamber_diameter = 4.9
     pintle_diameter = 0.98
     chamber_wall_thickness = 0.25
