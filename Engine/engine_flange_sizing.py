@@ -90,14 +90,18 @@ if __name__ == "__main__":
         print("Chamber Pressure Dominant!")
         force_dominant = force_chamber_pressure
 
-    force_pintle_pressure = tensile_from_area(pintle_diameter,chamber_pressure)
+    force_pintle_pressure = tensile_from_area(O_ring_125_OD,chamber_pressure/0.8)
     print(f"force_pintle_pressure: {force_pintle_pressure:.2f}")
 
 
     force_injector_o_ring = tensile_from_o_ring(O_ring_160_OD,40)
+    print(f"force_injector_o_ring: {force_injector_o_ring:.2f}")
     force_chamber_o_ring = tensile_from_o_ring(O_ring_160_OD,70)
+    print(f"force_chamber_o_ring: {force_chamber_o_ring:.2f}")
     force_film_o_ring = tensile_from_o_ring(O_ring_155_OD,40)
+    print(f"force_film_o_ring: {force_film_o_ring:.2f}")
     force_PT_o_ring = tensile_from_o_ring(O_ring_109_OD,70)
+    print(f"force_PT_o_ring: {force_PT_o_ring:.2f}")
     force_main_o_rings = sum_forces({force_injector_o_ring,force_chamber_o_ring,force_film_o_ring,force_PT_o_ring}, 1)
     print(f"force_main_o_rings: {force_main_o_rings:.2f}")
     
