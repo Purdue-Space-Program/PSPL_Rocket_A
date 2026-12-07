@@ -13,7 +13,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 chamber_contour_csv_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Chamber_Contour", "chamber_contour_meters.csv"))
 
 #MORE CONSERVATIVE O/F Ratio
-OF_RATIO = 0.77 
+OF_RATIO = 0.77
 ISOTHERM_TEMP = 400 #Kelvin
 
 
@@ -49,7 +49,7 @@ def main():
     Heat_flux_total = np.loadtxt(os.path.join(csv_folder, "chamber_heat_flux.csv"),delimiter=",",) #heat flux at each axial position
     c_star_total = np.zeros_like(station_area_ratios) #characteristic exhaust velocity at each axial position
     Twg_total = np.zeros_like(station_area_ratios) #adiabatic wall temperature at each axial position
-    P_total = np.loadtxt(os.path.join(csv_folder, "chamber_pressure .csv"),delimiter=",",) #pressure at each axial position
+    P_total = np.loadtxt(os.path.join(csv_folder, "chamber_pressure.csv"),delimiter=",",) #pressure at each axial position
     T_static_total = np.zeros_like(station_area_ratios) #static temperature at each axial position
     c_visc_total = np.zeros_like(station_area_ratios) #dynamic viscosity at each axial position
 
@@ -189,8 +189,8 @@ def main():
     plt.figure()
     plt.plot(station_depths * c.M2IN, Temp_surface_total)
     plt.xlabel("Axial Position Relative to Throat (in) ")
-    plt.ylabel("Surface Temperature (K) ")
-    plt.title("Surface temperature vs Axial Position")
+    plt.ylabel("Inner Wall Temperature (K) ")
+    plt.title("Inner Wall Temperature vs Axial Position")
     plt.grid(True)
     plt.show()
 
