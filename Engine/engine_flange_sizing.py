@@ -148,3 +148,15 @@ if __name__ == "__main__":
     print(f"actual_number_bolts_pintle: {actual_number_bolts_pintle:.2f}")
     print(f"MOS_pintle: {MOS_pintle:.2f}")
 
+    minimum_preload_main = net_force_main/actual_number_bolts_main
+    print(f"minimum_preload_main: {minimum_preload_main:.2f}")
+
+    minimum_preload_pintle = net_force_pintle/actual_number_bolts_pintle
+    print(f"minimum_preload_pintle: {minimum_preload_pintle:.2f}")
+
+    proof_load_main = upper_bound_preload_main/preload_percent
+    print(f"proof_load_main: {proof_load_main:.2f}")
+
+    proof_load_pintle = upper_bound_preload_pintle/preload_percent
+    print(f"proof_load_pintle: {proof_load_pintle:.2f}")
+
