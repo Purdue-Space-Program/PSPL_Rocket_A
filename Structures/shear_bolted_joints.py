@@ -262,6 +262,12 @@ def Calculate_Shear_Bolted_Joints(parameters):
                             E_d_ratio = 2.0,
                             shear_joint_type = "Double"
     )
+
+    recovery_tube = JointMember(material = "Aluminum 6061-T6",
+                            thickness = 0.125 * c.IN2M,
+                            E_d_ratio = 1.5,
+                            shear_joint_type = "Double"
+    )
     
     copv_tube_lower = copy.deepcopy(tank_wall)
 
@@ -317,16 +323,27 @@ def Calculate_Shear_Bolted_Joints(parameters):
     tank_bulkhead_to_lower_strut_joint.joint_member_1 = lower_strut
     tank_bulkhead_to_lower_strut_joint.Calculate_Shear_Bolted_Joint()
 
-    print("------------- Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
-    recovery_bulkhead_joint = ShearBoltedJoint(bolt_material = "316 Stainless Steel",
+    print("------------- Lower Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
+    lower_recovery_bulkhead_joint = ShearBoltedJoint(bolt_material = "316 Stainless Steel",
                                                               bolt_thread_size = "1/4",
                                                               number_of_bolts = 12,
-                                                              shear_limit_load = parameters.copv_tube_max_load,
+                                                              shear_limit_load = 521 * c.LBF2N,
                                                               joint_member_1 = copv_tube_upper,
                                                               yield_FoS = parameters.yield_FoS,
                                                               ultimate_FoS = parameters.ultimate_FoS,
                                                              )
-    recovery_bulkhead_joint.Calculate_Shear_Bolted_Joint()
+    lower_recovery_bulkhead_joint.Calculate_Shear_Bolted_Joint()
+
+    print("------------- Upper Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
+    upper_recovery_bulkhead_joint = ShearBoltedJoint(bolt_material = "316 Stainless Steel",
+                                                              bolt_thread_size = "1/4",
+                                                              number_of_bolts = 3,
+                                                              shear_limit_load = parameters.copv_tube_max_load,
+                                                              joint_member_1 = recovery_tube,
+                                                              yield_FoS = parameters.yield_FoS,
+                                                              ultimate_FoS = parameters.ultimate_FoS,
+                                                            )
+    upper_recovery_bulkhead_joint.Calculate_Shear_Bolted_Joint()
 
     # all these values are wrong it has injector joint member, recovery bulkhead name, and copv tube loads
     # print("this is wrong ------------- Recovery Bulkhead Bolted Joint -------------", i_am_a_title=True)
@@ -371,7 +388,7 @@ if __name__ == "__main__":
     else:
         pass
         # an idea i have is that the alternative to running everything is using the last saved parameters and giving a warning say it might not be as accurate/up to date
-        # parameters = csv_to_dataclass(parameters_csv_filepath)
+        parameters = csv_to_dataclass(parameters_csv_filepath)
 
         parameters, wet_mass_distribution, dry_mass_distribution = vehicle_parameters.main()
         with print_filter.context_manager(print_everything=True):
